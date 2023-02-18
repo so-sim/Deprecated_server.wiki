@@ -38,12 +38,12 @@
 
 <A>
 
-장점 :
+- 장점 :
 - Redis 내에서 데이터가 단순함
 - RDB와 동시성 문제 고려에 대한 부담감 줄어듦 
 - ValueOperations 인터페이스의 default void set(K key, V value, Duration timeout) 에서 Duration값을 인자로 전달하여 RefreshToken의 인메모리 상에서의 유효기간 설정 가능
 
-단점 :
+- 단점 :
 - refreshToken값으로 id와 email값을 알고자 할때 두 가지 종류의 DB 조회가 발생함
         
 <B> 
