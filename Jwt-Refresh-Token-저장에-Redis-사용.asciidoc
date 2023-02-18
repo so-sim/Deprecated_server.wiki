@@ -12,7 +12,7 @@
 ## ValueOperations vs HashOperations
 - 사용자의 id, email 정보와 함께 refreshToken을 다루기 위해 생각한 두 가지 방법
 
-A. Redis + RDB
+<A> Redis + RDB
 
 - ValuesOperations 사용 : key-value 형식의 데이터 -> refreshToken값을 [[key]]로, id값을 [[value]]로 해서 저장         
   ex) 
@@ -25,7 +25,7 @@ A. Redis + RDB
 
 => refreshToken정보로 id를 찾아오고, 해당 id를 사용해 RDB쪽 User테이블에서 email을 꺼내온다.
 
-B. Redis에 RDB내용 복제
+<B> Redis에 RDB내용 복제
 
 - RDB데이터 생성시 Redis에도 데이터 생성, RefreshToken으로 정보 찾아올때는 Redis 서버와만 통신
 - HashOperations 사용 : key-HashMap 형식의 데이터(key, hashKey, value) 
@@ -36,7 +36,7 @@ B. Redis에 RDB내용 복제
 
 **_고민되는 지점_**
 
-A. 
+<A>
 
 장점 :
 - Redis 내에서 데이터가 단순함
@@ -46,7 +46,7 @@ A.
 단점 :
 - refreshToken값으로 id와 email값을 알고자 할때 두 가지 종류의 DB 조회가 발생함
         
-B. 
+<B> 
 
 장점 :
 - Redis내에서 refreshToken과 관련된 모든 정보를 가져올 수 있음
