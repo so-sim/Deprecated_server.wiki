@@ -18,7 +18,7 @@ ValuesOperations 사용 : key-value 형식의 데이터 -> refreshToken값을 <k
       "refreshTokenValue_+=4fd4gjljdsa234%$~~~~~~~" : "yeongho-cha'sId"
 => refreshToken정보로 id를 찾아오고, 해당 id를 사용해 RDB쪽 User테이블에서 email을 꺼내온다.
 
-B. Redis에 RDB내용 복제(RDB데이터 생성시 Redis에도 데이터 생성), RefreshToken으로 정보 찾아올때는 Redis에서만
+- B. Redis에 RDB내용 복제(RDB데이터 생성시 Redis에도 데이터 생성), RefreshToken으로 정보 찾아올때는 Redis에서만
 HashOperations 사용 : key-HashMap 형식의 데이터(key, hashKey, value) -> "refreshToken"과 같은 키값이 될 특정 문자열을 <key>로, refreshToken값을 hashKey로, [id, email]의 list를 <value>로 저장
 => 
   1) "refreshTokenKey"라는 정해놓은 key값으로 hashMap데이터를 불러오면 
