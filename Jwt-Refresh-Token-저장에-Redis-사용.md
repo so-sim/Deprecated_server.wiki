@@ -24,8 +24,7 @@ HashOperations 사용 : key-HashMap 형식의 데이터(key, hashKey, value) -> 
   1) "refreshTokenKey"라는 정해놓은 key값으로 hashMap데이터를 불러오면 
   2) 해당 데이터에 모든 사용자의 refreshToken값, id값, email값이 Map<String, List<String>> 의 형식으로 존재
 
-- 고민되는 지점 : 
-
+* 고민되는 지점 *
 
 A. 
 장점 - Redis 내에서 데이터가 단순함, RDB와 동시성 문제 고려에 대한 부담감 줄어듦
