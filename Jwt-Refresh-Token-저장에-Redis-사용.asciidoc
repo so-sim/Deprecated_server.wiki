@@ -15,7 +15,8 @@
 <A> Redis + RDB
 
 - ValuesOperations 사용 : key-value 형식의 데이터 -> refreshToken값을 [[key]]로, id값을 [[value]]로 해서 저장         
-  ex) 
+  
+ex) 
 
       "refreshTokenValue@#45xs234ydfsfsdfdg~~~~~~~" : "jinha-kim'sId"
 
