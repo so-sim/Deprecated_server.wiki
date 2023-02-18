@@ -25,11 +25,11 @@ HashOperations 사용 : key-HashMap 형식의 데이터(key, hashKey, value) -> 
   2) 해당 데이터에 모든 사용자의 refreshToken값, id값, email값이 Map<String, List<String>> 의 형식으로 존재
 
 - 고민되는 지점 : 
-A.)
+A. 
 장점 - Redis 내에서 데이터가 단순함, RDB와 동시성 문제 고려에 대한 부담감 줄어듦
 단점 - refreshToken값으로 id와 email값을 알고자 할때 두 가지 종류의 DB 조회가 발생함
         
-B.)
+B. 
 장점 - Redis내에서 refreshToken과 관련된 모든 정보를 가져올 수 있음
 단점 - Redis내에서의 데이터 복잡도, RDB와 정확히 클론한 id,email값을 유지할 수 있을지
 
