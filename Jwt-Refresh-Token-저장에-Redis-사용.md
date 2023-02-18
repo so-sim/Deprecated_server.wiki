@@ -11,7 +11,7 @@
 
 ## ValueOperations vs HashOperations
 - 사용자의 id, email 정보와 함께 refreshToken을 다루기 위해 생각한 두 가지 방법
-A. Redis + RDB
+- A. Redis + RDB
 ValuesOperations 사용 : key-value 형식의 데이터 -> refreshToken값을 <key>로, id값을 <value>로 해서 저장         
   ex) "refreshTokenValue@#45xs234ydfsfsdfdg~~~~~~~" : "jinha-kim'sId"
       "refreshTokenValue*^%&DSwyt_sd32w0^&!~~~~~~~" : "jaemin-park'sId"
