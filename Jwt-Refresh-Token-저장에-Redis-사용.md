@@ -24,7 +24,7 @@ HashOperations 사용 : key-HashMap 형식의 데이터(key, hashKey, value) -> 
   1) "refreshTokenKey"라는 정해놓은 key값으로 hashMap데이터를 불러오면 
   2) 해당 데이터에 모든 사용자의 refreshToken값, id값, email값이 Map<String, List<String>> 의 형식으로 존재
 
-**__**고민되는 지점
+**_고민되는 지점_**
 
 A. 
 
