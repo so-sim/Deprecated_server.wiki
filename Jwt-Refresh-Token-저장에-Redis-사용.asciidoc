@@ -14,7 +14,7 @@
 
 <A> Redis + RDB
 
-- ValuesOperations 사용 : key-value 형식의 데이터 -> refreshToken값을 [[key]]로, id값을 [[value]]로 해서 저장         
+- ValueOperations 사용 : key-value 형식의 데이터 -> refreshToken값을 [[key]]로, id값을 [[value]]로 해서 저장         
   
 ex) 
 
@@ -34,6 +34,11 @@ ex)
 => 
   1) "refreshTokenKey"라는 정해놓은 key값으로 hashMap데이터를 불러오면 
   2) 해당 데이터에 모든 사용자의 refreshToken값, id값, email값이 Map<String, List<String>> 의 형식으로 존재
+
+-> 수정
+- HashOperations의 개념에 대해 잘못 알고 있었던 부분 : Redis에 값을 Key가 String, Value가 List형태 인 Map 데이터를 저장할 수 있을 거라고 생각했는데, 이렇게 저장하려고 하는 것은 RDB적인 접근 방식이었다. Redis 그리고 HashOperations의 장점 - 확장성이 좋은 부분은 key를 통해 hashKey로 접근해 value를 얻어내는 것이고, 하나의 Key 안에서 이러한 hashkey - value 쌍을 무한으로 만들어 낼 수 있다는 점이었다. 
+ refreshToken, id, email을 하나의 셋으로 하는 레코드를 병렬로 배치할 수 있고, 여기에 인덱스를 붙이고 싶다면 RTK1(refreshToken1, id1, email1), RTK2(refreshToken2, id2, email2), RTK3(refreshToken3, id3, email3)... 과 같은 모습으로 key에 숫자를 붙이는 형식으로 사용한다고 한다.
+
 
 **_고민되는 지점_**
 
@@ -57,8 +62,8 @@ ex)
 - RDB와 정확히 클론한 id,email값을 유지할 수 있을지 문제
 - HashOperations 인터페이스에서 Duration까지 지원하는 메서드는 없음
 
+**_고민 해결_**
+JWT를 만들 때 private claim으로 여러 개의 필드를 사용할 수 있지만, 현재 기획 상 User 관련해서 특정할 만한 특별한 데이터가 없고, 굳이 무리해서 claim을 여러 개 두는 것은 JWT의 길이를 길게 만들어 인증 요청이 많아질 경우 네트워크 부하를 야기하므로 private claim은 사용자의 id(pk)하나만 사용해 저장하는 것으로 바꾸었다.
+이렇게 되면 굳이 HashOperations를 사용할 필요 없이 ValueOperations(refreshToken값을 key로, id값을 value로)를 사용해도 충분하다.
 
 ***
-
-
-작성중..
