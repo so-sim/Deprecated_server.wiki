@@ -12,6 +12,8 @@ localhost:3000 혹은, 프론트 도메인으로 강제 Redirect 시키면 가�
 
 >방법 1. 서버에서 OAuth 관련 작업을 모두 수행 
 
+### 코드
+
 **SecurityConfig**<br>
 ```
 http
@@ -91,11 +93,12 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
                 .build().toUriString();
     }
 ```
-문제를 직면하게된 코드입니다.<br>`Rest API`를 설계하면 요청에 대한 응답을 내려주는 것이 상식입니다.<br>허나, 위의 코드 흐름상 요청에대한 응답을 내려주는 것이 아닌 강제적인 `sendRedirect()`가 실행 되는것을 확인할 수 있습니다.<br>
+
+### 문제점
+문제를 직면하게 된 코드는 `Handler`입니다.<br>`Rest API`를 설계하면 요청에 대한 응답을 내려주는 것이 상식입니다.<br>허나, 위의 코드 흐름상 요청에 대한 응답을 내려주는 것이 아닌 강제적인 `sendRedirect()`가 실행 되는것을 확인할 수 있습니다.<br>
 그럼 위의 `request`는 무엇인지 의문이 들 수 있습니다.<br> 해당 `request`는 프론트의 요청이 아닌 `Spring Security`의 요청입니다.
 따라서, `Redirect`를 하지 않는 이상, 넘겨줄 수 있는 방법이 없게 됩니다.<br>
 
-### 고민점
 > 서비스 고도화로 인해, 모바일 이용자가 생기면 더이상 `URL`, `Port`를 맞춰서 `Redicret`를 할 수 있는 여건이 되지 않는다.
 즉, 코드의 수정이 불가피 하다.
 
@@ -108,6 +111,8 @@ public class CustomOAuth2UserService implements OAuth2UserService<OAuth2UserRequ
 해당 방식의 장점은 `Authorization Server`로 부터 받는 `Token`이 `Back`에만 존재하기 때문에 중간에 탈취 당하는 것을 방지할 수 있습니다.
 
 또한, `Rest API`의 맞게끔 요청에 대한 응답을 내려주는 흐름이 됩니다.
+
+### 코드
 
 **SecurityConfig** -> 앞서 작성한 코드를 다 지워줍니다.
 
@@ -167,7 +172,7 @@ public class OAuth2Service {
                     String.class
             ).getBody();
         } catch (HttpStatusCodeException e) {
-            throw new CustomException(CodeType.COMMON_BAD_REQUEST);
+            throw new CustomException(CodeType.EXPIRE_AUTH_CODE);
         }
 
         return OBJECT_MAPPER.readValue(responseBody, OAuth2TokenRequest.class);
