@@ -323,3 +323,8 @@ private Map<String, Object> getUserAttributes(ClientRegistration type, OAuth2Tok
 받아온 `Token`을 통해 `yml`에서 주입 받은 `user-info-uri`로 요청을 보냅니다.
 
 이 후, `Back`은 유저 정보를 저장 혹은 업데이트를 진행하고 JWT를 발급하며 `Controller`로 들어온 요청에 대한 응답을 내려줍니다.
+
+## Reference
+[Spring Security + OAuth 2.0 + JWT](https://velog.io/@sophia5460/Spring-Boot-OAuth-2.0-JWT#%EC%9D%B8%EC%A6%9Dauthentication)
+
+[Oauth 카카오 로그인 + Spring Boot + JWT 로그인 구현](https://velog.io/@do-hoon/Oauth-%EC%B9%B4%EC%B9%B4%EC%98%A4-%EB%A1%9C%EA%B7%B8%EC%9D%B8-Spring-Boot-JWT-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EA%B5%AC%ED%98%841)
