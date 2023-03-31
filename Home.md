@@ -4,7 +4,7 @@
 ![Server Architecture](https://user-images.githubusercontent.com/123621015/228475042-c890a0ff-6bd6-4ce4-813f-40735263673b.png)
 
 ## ERD 
-![image](https://user-images.githubusercontent.com/123621015/229068356-6a81b3e4-c115-4a13-9891-0a3558e67155.png)=
+![image](https://user-images.githubusercontent.com/123621015/229068356-6a81b3e4-c115-4a13-9891-0a3558e67155.png)
 
 ## Issue
 |Index|
